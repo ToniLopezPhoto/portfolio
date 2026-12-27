@@ -9,8 +9,10 @@ import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2";
 import lora400 from "@fontsource/lora/files/lora-latin-400-normal.woff2";
 import lora600 from "@fontsource/lora/files/lora-latin-600-normal.woff2";
 
+import { getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { SITE } from "@consts";
+import socialPhoto from "../assets/srwind2.jpg";
 
 interface Props {
   title: string;
@@ -20,7 +22,12 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = "/nano.png" } = Astro.props;
+const { title, description, image } = Astro.props;
+
+// Default social image: a published photograph, uncropped, resized for sharing.
+const socialImage =
+  image ?? (await getImage({ src: socialPhoto, width: 1200, format: "jpg" })).src;
+const socialImageURL = new URL(socialImage, Astro.site);
 ---
 
 <!-- Global Metadata -->
@@ -47,17 +54,17 @@ const { title, description, image = "/nano.png" } = Astro.props;
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={socialImageURL} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={socialImageURL} />
 
 <ClientRouter  />
 
